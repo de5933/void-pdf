@@ -39,6 +39,6 @@ include = ["pdfeditor*"]
 pdfeditor = ["resources/*", "resources/tessdata/*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "web/tests"]
 pythonpath = ["."]
 qt_api = "pyside6"

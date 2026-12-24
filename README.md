@@ -1,6 +1,8 @@
 # Void PDF
 
 Void PDF is a personal desktop PDF editor for Windows 10/11, built with PyMuPDF and PySide6.
+A version that runs entirely in the browser, sharing the same PDF code, lives in
+[`web/`](web/README.md).
 See `PLAN.md` for architecture and milestones, and `ROADMAP.md` for future tiers.
 
 ## Install the built app (Windows)

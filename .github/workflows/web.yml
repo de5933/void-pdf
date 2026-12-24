@@ -1,0 +1,63 @@
+# Tests the browser version and, from main, publishes it to GitHub Pages.
+name: Web app
+
+on:
+  push:
+    branches: [main]
+    paths: &paths [web/**, pdfeditor/core/**, pdfeditor/resources/**, pdfeditor/__init__.py, tests/*.py, .github/workflows/web.yml]
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/cache@v6
+        with:
+          path: web/.cache
+          key: web-${{ hashFiles('web/build.py') }}
+      - run: pip install PyMuPDF==1.28.2 numpy==2.5.4 openpyxl==3.1.5 pdf2docx==0.5.13 python-docx==1.2.0 opencv-python-headless==5.0.0.93 pytest==9.2.0
+      - name: Test the PDF core and the browser bridge
+        run: python -m pytest -q --ignore=tests/ui tests web/tests
+      - run: python web/build.py
+      - name: Test the site in Chrome
+        run: |
+          python web/tests/fixtures.py web/.cache/fixtures
+          npm ci --prefix web
+          node web/tests/e2e.mjs chrome edit & edit=$!
+          node web/tests/e2e.mjs chrome files & files=$!
+          wait $edit && wait $files
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+          include-hidden-files: true
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

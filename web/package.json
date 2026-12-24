@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Only for the browser test (web/tests/e2e.mjs); the app itself needs no npm packages",
+  "devDependencies": { "playwright-core": "1.58.0" }
+}

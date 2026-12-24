@@ -7,3 +7,8 @@ dist/
 .pytest_cache/
 sample*.pdf
 .venv-win/
+
+# Web version
+web/dist/
+web/.cache/
+node_modules/

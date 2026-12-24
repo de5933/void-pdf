@@ -1,0 +1,20 @@
+{
+  "name": "Void PDF",
+  "short_name": "Void PDF",
+  "description": "PDF editor that runs entirely in your browser",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17151c",
+  "theme_color": "#17151c",
+  "icons": [{ "src": "icon.png", "sizes": "256x256", "type": "image/png" }],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/pdf": [".pdf"],
+        "image/*": [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".gif"]
+      }
+    }
+  ]
+}
